@@ -3,7 +3,7 @@ import {
   createTheme, makeStyles, MuiThemeProvider, useTheme,
 } from '@material-ui/core/styles'
 import MobileStepper from '@material-ui/core/MobileStepper'
-import Button from '@material-ui/core/Button'
+import IconButton from '@material-ui/core/IconButton'
 import KeyboardArrowLeft from '@material-ui/icons/KeyboardArrowLeft'
 import KeyboardArrowRight from '@material-ui/icons/KeyboardArrowRight'
 import SwipeableViews from 'react-swipeable-views'
@@ -43,12 +43,23 @@ const useStyles = makeStyles((theme) => ({
     top: '50%',
     transform: 'translateY(-50%)',
     zIndex: 10,
-    backgroundColor: 'transparent',
+
+    width: 36,
+    height: 36,
+    borderRadius: '50%',
+
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+
+    backgroundColor: 'rgba(0,0,0,0.04)',
+
     '&:hover': {
-      backgroundColor: 'rgba(255, 255, 255, 0.1)',
+      backgroundColor: 'rgba(16,185,129,0.15)',
     },
-    [theme.breakpoints.down('sm')]: {
-      display: 'none',
+
+    '&:active': {
+      transform: 'translateY(-50%) scale(0.95)',
     },
   },
   backButton: {
@@ -94,29 +105,30 @@ function SwipeableTextMobileStepper({
   }, [activeStepProp])
 
   const navButtonsVisibility = navButtonsAlwaysVisible ? 'visible' : 'hidden'
-  
   return (
     <div className={classes.root}>
       {/* Side Navigation Buttons */}
-      <Button 
-        size="small" 
-        onClick={handleBack} 
-        disabled={activeStep === 0} 
+      {/* LEFT */}
+      <IconButton
+        disableRipple
+        onClick={handleBack}
+        disabled={activeStep === 0}
         style={{ visibility: navButtonsVisibility }}
         className={`${classes.navigationButton} ${classes.backButton}`}
       >
-        {theme.direction === 'rtl' ? <KeyboardArrowRight /> : <KeyboardArrowLeft />}
-      </Button>
-      
-      <Button 
-        size="small" 
-        onClick={handleNext} 
-        disabled={activeStep === maxSteps - 1} 
+        <KeyboardArrowLeft />
+      </IconButton>
+
+      {/* RIGHT */}
+      <IconButton
+        disableRipple
+        onClick={handleNext}
+        disabled={activeStep === maxSteps - 1}
         style={{ visibility: navButtonsVisibility }}
         className={`${classes.navigationButton} ${classes.nextButton}`}
       >
-        {theme.direction === 'rtl' ? <KeyboardArrowLeft /> : <KeyboardArrowRight />}
-      </Button>
+        <KeyboardArrowRight />
+      </IconButton>
 
       {/* Carousel Content */}
       {autoplay && (
